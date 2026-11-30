@@ -46,7 +46,7 @@ class OppgaveService(
 
 private fun toOppgaveRequest(sykmeldingId: String, person: PdlPerson): OpprettOppgaveRequest {
     return OpprettOppgaveRequest(
-        personident = person.identer.first { !it.historisk && it.gruppe == PdlIdentgruppe.AKTORID }.ident,
+        personident = person.identer.single { !it.historisk && it.gruppe == PdlIdentgruppe.FOLKEREGISTERIDENT }.ident,
         beskrivelse =
             "Manuell behandling av sykmelding grunnet følgende regler: Sykmelding inneholder behandlingsdager (felt 4.4).",
         fristFerdigstillelse = finnFristForFerdigstillingAvOppgave(LocalDate.now().plusDays(4)),
